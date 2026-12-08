@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newgen Esports (NWG) | Competitive Mobile Esports</title>
+  <meta name="description" content="Official portfolio of Newgen Esports (NWG). Competing across Free Fire and Mobile Legends: Bang Bang.">
+  <meta name="theme-color" content="#050C1A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #050C1A;
+      --bg-surface: #0A152B;
+      --bg-surface-2: #0F1E3A;
+      --border-subtle: rgba(148, 184, 235, 0.14);
+      --border-strong: rgba(59, 130, 246, 0.42);
+      --text-primary: #F2F6FC;
+      --text-muted: #96AECB;
+      --accent: #3B82F6;
+      --accent-bright: #60A5FA;
+      --accent-deep: #1D4ED8;
+      --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --text-heading: clamp(1.9rem, 3.2vw, 2.6rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 1.15rem 1.5rem;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), padding 220ms var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(5, 12, 26, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-subtle);
+      padding: 0.8rem 1.5rem;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: auto;
+      filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.35));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px;
+      background-color: rgba(59, 130, 246, 0.16);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: rgba(10, 21, 43, 0.75);
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(5, 12, 26, 0.96);
+      backdrop-filter: blur(18px);
+      padding: 5.5rem 2rem 2rem;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.5rem;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer a,
+    .mobile-drawer button.drawer-cta {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: left;
+      color: var(--text-primary);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Full-Bleed Monumental Hero */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6.5rem 1.5rem 4.5rem;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg-base);
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+      opacity: 0.72;
+      filter: saturate(1.08) contrast(1.06);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 72% 58% at 50% 38%, rgba(29, 78, 216, 0.22) 0%, rgba(5, 12, 26, 0.55) 55%, rgba(5, 12, 26, 0.96) 100%),
+        linear-gradient(180deg, rgba(5, 12, 26, 0.72) 0%, rgba(5, 12, 26, 0.18) 42%, rgba(5, 12, 26, 0.78) 88%, var(--bg-base) 100%);
+    }
+
+    .hero-content {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .hero-emblem {
+      width: clamp(132px, 18vw, 200px);
+      height: auto;
+      filter: drop-shadow(0 16px 40px rgba(37, 99, 235, 0.42));
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .hero-emblem:hover {
+      transform: scale(1.03);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3.6rem, 9vw, 7.25rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      text-shadow: 0 12px 36px rgba(5, 12, 26, 0.85);
+    }
+
+    .hero-subtitle {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      font-size: var(--text-body);
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.34);
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(59, 130, 246, 0.48);
+    }
+
+    /* Section Shell */
+    section.band {
+      padding: 5.5rem 1.5rem;
+      position: relative;
+    }
+
+    section.band + section.band {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-heading);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .section-lead {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin-top: 0.6rem;
+    }
+
+    /* Segmented Control (non-button tabs) */
+    .segmented-tabs {
+      display: inline-flex;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .segmented-tabs [role="tab"] {
+      padding: 0.5rem 1.1rem;
+      border-radius: 5px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .segmented-tabs [role="tab"][aria-selected="true"] {
+      background-color: var(--accent-deep);
+      color: #FFFFFF;
+    }
+
+    .segmented-tabs [role="tab"]:hover:not([aria-selected="true"]) {
+      color: var(--text-primary);
+    }
+
+    /* Divisions Stage */
+    .division-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .division-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--bg-base);
+    }
+
+    .division-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .division-stage:hover .division-media img {
+      transform: scale(1.03);
+    }
+
+    .division-info {
+      padding: 2.25rem 2.25rem 2.25rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .division-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-heading);
+      line-height: 1.05;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .division-desc {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      max-width: 46ch;
+    }
+
+    .division-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .fact-label {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .fact-value {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 0.15rem;
+    }
+
+    /* Roster List & Interactive Inspector */
+    .roster-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .roster-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      width: 100%;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      border-left: 3px solid transparent;
+    }
+
+    .roster-row:hover {
+      background-color: rgba(15, 30, 58, 0.55);
+    }
+
+    .roster-row.active {
+      background-color: var(--bg-surface);
+      border-left-color: var(--accent);
+    }
+
+    .player-ign {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .player-meta {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .player-arrow {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .dossier-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2rem;
+      position: sticky;
+      top: 5.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .dossier-top {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .dossier-crest {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #0F1E3A 0%, #050C1A 100%);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      flex-shrink: 0;
+    }
+
+    .dossier-ign {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-heading);
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .dossier-role {
+      font-size: var(--text-sm);
+      color: var(--accent-bright);
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .dossier-bio {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .copy-ign-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 6px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .copy-ign-btn:hover {
+      background-color: var(--accent-deep);
+      border-color: var(--accent);
+    }
+
+    /* Tournaments & Scrims */
+    .circuit-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .circuit-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .circuit-panel h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .circuit-panel p {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      max-width: 58ch;
+    }
+
+    .milestone-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    .milestone-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .milestone-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .milestone-list span.muted {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* About the Founders */
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .founder-card {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(10, 21, 43, 0.5) 100%);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .founder-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      border-top-color: var(--accent-bright);
+    }
+
+    .founder-ign {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.85rem;
+      line-height: 1.05;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .founder-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .founder-note {
+      font-size: var(--text-body);
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: #030812;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .footer-brand img {
+      width: 42px;
+      height: auto;
+    }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .footer-domain {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .social-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-bright);
+    }
+
+    /* Scrim Inquiry Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(3, 8, 18, 0.82);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 500px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-field label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 6px;
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: var(--text-body);
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 90;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .division-stage,
+      .roster-layout,
+      .circuit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .division-info {
+        padding: 1.75rem;
+      }
+
+      .founders-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      section.band {
+        padding: 4rem 1.25rem;
+      }
+
+      .hero {
+        padding: 6rem 1.25rem 3.5rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-inner" aria-label="Primary navigation">
+      <a href="#top" class="brand-link">
+        <img src="./assets/nwg-logo.webp" alt="Newgen Esports NWG emblem" class="brand-logo">
+        <span>NEWGEN</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#divisions">Divisions</a></li>
+        <li><a href="#roster">Roster</a></li>
+        <li><a href="#tournaments">Tournaments</a></li>
+        <li><a href="#founders">About the founders</a></li>
+      </ul>
+      <button type="button" class="nav-cta" id="openScrimNav">Book a scrim</button>
+      <button type="button" class="menu-toggle" id="openDrawer" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer-close" id="closeDrawer" aria-label="Close navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <a href="#divisions" class="drawer-link">Divisions</a>
+    <a href="#roster" class="drawer-link">Roster</a>
+    <a href="#tournaments" class="drawer-link">Tournaments</a>
+    <a href="#founders" class="drawer-link">About the founders</a>
+    <button type="button" class="drawer-cta" id="openScrimDrawer">Book a scrim</button>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="./assets/hero-arena.webp" alt="Dark navy competitive esports stage">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <img src="./assets/nwg-logo.webp" alt="NWG Newgen Esports logo" class="hero-emblem">
+        <h1 class="hero-title">Newgen Esports</h1>
+        <p class="hero-subtitle">Competitive mobile esports competing across Free Fire and Mobile Legends: Bang Bang.</p>
+        <a href="#roster" class="btn-primary">Explore the roster</a>
+      </div>
+    </section>
+
+    <section class="band" id="divisions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Active divisions</h2>
+            <p class="section-lead">Two mobile titles, one disciplined squad. Switch between divisions to inspect our current focus.</p>
+          </div>
+          <div class="segmented-tabs" role="tablist" aria-label="Game divisions">
+            <button type="button" role="tab" id="tab-ff" aria-selected="true" data-division="freefire">Free Fire</button>
+            <button type="button" role="tab" id="tab-mlbb" aria-selected="false" data-division="mlbb">MLBB</button>
+          </div>
+        </div>
+
+        <div class="division-stage" id="divisionStage">
+          <div class="division-media">
+            <img id="divisionImg" src="./assets/freefire-division.webp" alt="Free Fire division tactical drop zone">
+          </div>
+          <div class="division-info">
+            <h3 class="division-name" id="divisionTitle">Free Fire</h3>
+            <p class="division-desc" id="divisionDesc">Fast rotations, disciplined zone control, and coordinated squad pushes across custom scrims and upcoming community brackets.</p>
+            <div class="division-facts">
+              <div>
+                <div class="fact-label">Format</div>
+                <div class="fact-value" id="divisionFormat">Squad battle royale</div>
+              </div>
+              <div>
+                <div class="fact-label">Status</div>
+                <div class="fact-value" id="divisionStatus">Active scrims</div>
+              </div>
+              <div>
+                <div class="fact-label">Core tag</div>
+                <div class="fact-value">NWG</div>
+              </div>
+              <div>
+                <div class="fact-label">Roster depth</div>
+                <div class="fact-value" id="divisionDepth">5 active IGNs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="roster">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Starting roster</h2>
+            <p class="section-lead">Every competitor is listed strictly by in-game name. Select any player to inspect their profile or copy their IGN for lobby invites.</p>
+          </div>
+          <div class="segmented-tabs" role="tablist" aria-label="Roster filter">
+            <button type="button" role="tab" aria-selected="true" data-filter="all">All players</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="leadership">Leadership</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="squad">Core squad</button>
+          </div>
+        </div>
+
+        <div class="roster-layout">
+          <div class="roster-list" id="rosterList" role="list"></div>
+
+          <aside class="dossier-panel" aria-live="polite" id="dossierPanel">
+            <div class="dossier-top">
+              <div class="dossier-crest">
+                <img src="./assets/nwg-logo.webp" alt="NWG crest">
+              </div>
+              <div>
+                <div class="dossier-ign" id="dossierIgn">NWG PAYTAMA</div>
+                <div class="dossier-role" id="dossierRole">Founder and active player</div>
+              </div>
+            </div>
+            <p class="dossier-bio" id="dossierBio">Leads Newgen Esports from the front across both Free Fire and Mobile Legends: Bang Bang lobbies.</p>
+            <div class="dossier-grid">
+              <div>
+                <div class="fact-label">Primary titles</div>
+                <div class="fact-value" id="dossierGames">Free Fire, MLBB</div>
+              </div>
+              <div>
+                <div class="fact-label">Standing</div>
+                <div class="fact-value" id="dossierStatus">Active roster</div>
+              </div>
+            </div>
+            <button type="button" class="copy-ign-btn" id="copyIgnBtn">Copy IGN for lobby invite</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tournaments">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Tournaments and scrims</h2>
+            <p class="section-lead">Newgen is locking in daily scrims as we prepare for our inaugural official tournament run.</p>
+          </div>
+        </div>
+
+        <div class="circuit-grid">
+          <div class="circuit-panel">
+            <h3>Inaugural competitive season</h3>
+            <p>Our trophy cabinet starts clean. Every verified scrim result and tournament placement will be logged here as NWG enters Free Fire and MLBB brackets.</p>
+            <ul class="milestone-list">
+              <li>
+                <span>Free Fire custom scrims</span>
+                <span class="muted">Open for challenges</span>
+              </li>
+              <li>
+                <span>MLBB 5v5 practice lobbies</span>
+                <span class="muted">Scheduling weekly</span>
+              </li>
+              <li>
+                <span>Official tournament debut</span>
+                <span class="muted">Announcing soon</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="circuit-panel">
+            <h3>Challenge Newgen</h3>
+            <p>Organizing a Free Fire room or an MLBB 5v5 scrim? Put together a match request and copy the formatted lobby brief to send straight to our squad.</p>
+            <div>
+              <button type="button" class="btn-primary" id="openScrimMain">Request a scrim</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="founders">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">About the founders</h2>
+            <p class="section-lead">Built from the ground up by players who compete under the NWG tag every night.</p>
+          </div>
+        </div>
+
+        <div class="founders-grid">
+          <article class="founder-card">
+            <h3 class="founder-ign">NWG PAYTAMA</h3>
+            <div class="founder-title">Founder</div>
+            <p class="founder-note">Sets the competitive direction, brand identity, and long-term roster vision for Newgen Esports.</p>
+          </article>
+
+          <article class="founder-card">
+            <h3 class="founder-ign">NWG PROFESSR</h3>
+            <div class="founder-title">Co-Founder</div>
+            <p class="founder-note">Drives team coordination, squad chemistry, and day-to-day competitive operations across both divisions.</p>
+          </article>
+
+          <article class="founder-card">
+            <h3 class="founder-ign">NWG BERLIN</h3>
+            <div class="founder-title">Owner, CFO and Finance</div>
+            <p class="founder-note">Oversees ownership, tournament entry budgets, financial planning, and organizational growth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/nwg-logo.webp" alt="Newgen Esports logo">
+        <div>
+          <div class="footer-name">NEWGEN ESPORTS</div>
+          <div class="footer-domain">newgen.page</div>
+        </div>
+      </div>
+
+      <div class="social-links" id="socialLinks" aria-label="Social media links">
+        <a href="#contact" data-social="instagram">Instagram</a>
+        <a href="#contact" data-social="discord">Discord</a>
+        <a href="#contact" data-social="youtube">YouTube</a>
+        <a href="#contact" data-social="x">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="scrimModal" role="dialog" aria-modal="true" aria-labelledby="scrimModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="scrimModalTitle">Request a scrim</h3>
+        <button type="button" class="modal-close" id="closeScrimModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="scrimForm">
+        <div class="form-field">
+          <label for="teamName">Your team or clan name</label>
+          <input type="text" id="teamName" required placeholder="e.g. Apex Squad">
+        </div>
+        <div class="form-field" style="margin-top: 0.9rem;">
+          <label for="scrimGame">Game title</label>
+          <select id="scrimGame">
+            <option value="Free Fire">Free Fire</option>
+            <option value="Mobile Legends: Bang Bang (MLBB)">Mobile Legends: Bang Bang (MLBB)</option>
+          </select>
+        </div>
+        <div class="form-field" style="margin-top: 0.9rem;">
+          <label for="scrimNotes">Preferred time and room details</label>
+          <textarea id="scrimNotes" rows="3" required placeholder="e.g. 9:30 PM IST, 3 custom maps"></textarea>
+        </div>
+        <div style="margin-top: 1.25rem;">
+          <button type="submit" class="btn-primary" style="width: 100%;">Copy scrim challenge brief</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // SOCIAL MEDIA CONFIG: Paste your live URLs below whenever you are ready.
+    // Leave as "" if not live yet.
+    // =========================================================================
+    const SOCIAL_LINKS = {
+      instagram: "",
+      discord: "",
+      youtube: "",
+      x: ""
+    };
+
+    const DIVISIONS = {
+      freefire: {
+        title: "Free Fire",
+        desc: "Fast rotations, disciplined zone control, and coordinated squad pushes across custom scrims and upcoming community brackets.",
+        format: "Squad battle royale",
+        status: "Active scrims",
+        depth: "5 active IGNs",
+        img: "./assets/freefire-division.webp",
+        alt: "Free Fire division tactical drop zone"
+      },
+      mlbb: {
+        title: "Mobile Legends: Bang Bang",
+        desc: "Structured draft preparation, tight objective timing, and five-player synergy built for competitive 5v5 tournament play.",
+        format: "5v5 competitive MOBA",
+        status: "Active scrims",
+        depth: "5 active IGNs",
+        img: "./assets/mlbb-division.webp",
+        alt: "MLBB division sapphire battle arena"
+      }
+    };
+
+    const ROSTER = [
+      {
+        id: "paytama",
+        ign: "NWG PAYTAMA",
+        role: "Founder and active player",
+        category: "leadership",
+        games: "Free Fire, MLBB",
+        status: "Active roster",
+        bio: "Leads Newgen Esports from the front across both Free Fire and Mobile Legends: Bang Bang lobbies."
+      },
+      {
+        id: "professr",
+        ign: "NWG PROFESSR",
+        role: "Co-Founder and active player",
+        category: "leadership",
+        games: "Free Fire, MLBB",
+        status: "Active roster",
+        bio: "Co-Founder driving team coordination, tactical preparation, and squad discipline in competitive play."
+      },
+      {
+        id: "berlin",
+        ign: "NWG BERLIN",
+        role: "Owner, CFO and active player",
+        category: "leadership",
+        games: "Free Fire, MLBB",
+        status: "Active roster",
+        bio: "Balances ownership and finance leadership with reliable execution inside the server."
+      },
+      {
+        id: "palermo",
+        ign: "NWG PALERMO",
+        role: "Core squad competitor",
+        category: "squad",
+        games: "Free Fire, MLBB",
+        status: "Active roster",
+        bio: "High-impact core competitor bringing aggression and clutch composure to Newgen scrims."
+      },
+      {
+        id: "denver",
+        ign: "NWG DENVER",
+        role: "Core squad competitor",
+        category: "squad",
+        games: "Free Fire, MLBB",
+        status: "Active roster",
+        bio: "Versatile squad player anchoring rotations and team fights across both mobile titles."
+      }
+    ];
+
+    let selectedPlayerId = ROSTER[0].id;
+    let currentFilter = "all";
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Copied text ready: " + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Header scroll separation
+    const header = document.getElementById("siteHeader");
+    function updateHeader() {
+      if (window.scrollY > 24) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+
+    // Mobile drawer
+    const drawer = document.getElementById("mobileDrawer");
+    const openDrawerBtn = document.getElementById("openDrawer");
+    const closeDrawerBtn = document.getElementById("closeDrawer");
+
+    function setDrawer(open) {
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      openDrawerBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    openDrawerBtn.addEventListener("click", () => setDrawer(true));
+    closeDrawerBtn.addEventListener("click", () => setDrawer(false));
+    document.querySelectorAll(".drawer-link").forEach((link) => {
+      link.addEventListener("click", () => setDrawer(false));
+    });
+
+    // Division switcher
+    const divisionTabs = document.querySelectorAll("[data-division]");
+    divisionTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-division");
+        const data = DIVISIONS[key];
+        if (!data) return;
+        divisionTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        document.getElementById("divisionTitle").textContent = data.title;
+        document.getElementById("divisionDesc").textContent = data.desc;
+        document.getElementById("divisionFormat").textContent = data.format;
+        document.getElementById("divisionStatus").textContent = data.status;
+        document.getElementById("divisionDepth").textContent = data.depth;
+        const img = document.getElementById("divisionImg");
+        img.src = data.img;
+        img.alt = data.alt;
+      });
+    });
+
+    // Roster rendering and inspector
+    const rosterList = document.getElementById("rosterList");
+
+    function renderDossier(player) {
+      document.getElementById("dossierIgn").textContent = player.ign;
+      document.getElementById("dossierRole").textContent = player.role;
+      document.getElementById("dossierBio").textContent = player.bio;
+      document.getElementById("dossierGames").textContent = player.games;
+      document.getElementById("dossierStatus").textContent = player.status;
+    }
+
+    function renderRoster() {
+      const items = currentFilter === "all"
+        ? ROSTER
+        : ROSTER.filter((p) => p.category === currentFilter);
+
+      if (!items.some((p) => p.id === selectedPlayerId) && items.length > 0) {
+        selectedPlayerId = items[0].id;
+      }
+
+      rosterList.innerHTML = "";
+      items.forEach((player) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "roster-row" + (player.id === selectedPlayerId ? " active" : "");
+        btn.setAttribute("role", "listitem");
+        btn.setAttribute("aria-pressed", String(player.id === selectedPlayerId));
+        btn.innerHTML = `
+          <div>
+            <div class="player-ign">${player.ign}</div>
+            <div class="player-meta">${player.role}</div>
+          </div>
+          <span class="player-arrow">${player.id === selectedPlayerId ? "Selected" : "Inspect"}</span>
+        `;
+        btn.addEventListener("click", () => {
+          selectedPlayerId = player.id;
+          renderRoster();
+        });
+        rosterList.appendChild(btn);
+      });
+
+      const active = ROSTER.find((p) => p.id === selectedPlayerId) || ROSTER[0];
+      renderDossier(active);
+    }
+
+    const filterTabs = document.querySelectorAll("[data-filter]");
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentFilter = tab.getAttribute("data-filter");
+        filterTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        renderRoster();
+      });
+    });
+
+    document.getElementById("copyIgnBtn").addEventListener("click", () => {
+      const active = ROSTER.find((p) => p.id === selectedPlayerId) || ROSTER[0];
+      copyText(active.ign, "Copied " + active.ign + " to clipboard");
+    });
+
+    renderRoster();
+
+    // Scrim modal
+    const scrimModal = document.getElementById("scrimModal");
+    function openModal() {
+      setDrawer(false);
+      scrimModal.classList.add("open");
+    }
+    function closeModal() {
+      scrimModal.classList.remove("open");
+    }
+
+    document.getElementById("openScrimNav").addEventListener("click", openModal);
+    document.getElementById("openScrimDrawer").addEventListener("click", openModal);
+    document.getElementById("openScrimMain").addEventListener("click", openModal);
+    document.getElementById("closeScrimModal").addEventListener("click", closeModal);
+    scrimModal.addEventListener("click", (e) => {
+      if (e.target === scrimModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+        setDrawer(false);
+      }
+    });
+
+    document.getElementById("scrimForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const team = document.getElementById("teamName").value.trim();
+      const game = document.getElementById("scrimGame").value;
+      const notes = document.getElementById("scrimNotes").value.trim();
+      const brief = `Scrim Request for Newgen Esports (NWG)\nTeam: ${team}\nGame: ${game}\nDetails: ${notes}`;
+      copyText(brief, "Scrim brief copied. Send it to NWG on Discord or Instagram.");
+      e.target.reset();
+      closeModal();
+    });
+
+    // Social links wiring
+    document.querySelectorAll("#socialLinks a[data-social]").forEach((link) => {
+      const key = link.getAttribute("data-social");
+      const url = SOCIAL_LINKS[key];
+      if (url && url.startsWith("http")) {
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast(link.textContent + " link will be added soon.");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
