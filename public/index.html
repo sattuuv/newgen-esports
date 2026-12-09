@@ -27,10 +27,10 @@
       --btn-hover: #27272A;
       --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
       --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --text-heading: clamp(2.1rem, 3.8vw, 3.1rem);
-      --text-body: 1.0625rem;
-      --text-sm: 0.875rem;
-      --container: 1280px;
+      --text-heading: clamp(2.4rem, 4.2vw, 3.6rem);
+      --text-body: clamp(1.125rem, 1.25vw, 1.25rem);
+      --text-sm: clamp(0.95rem, 1vw, 1.025rem);
+      --container: 1360px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -141,7 +141,7 @@
 
     .brand-wordmark {
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: clamp(1.75rem, 2vw, 2.05rem);
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -242,16 +242,16 @@
       color: #A1A1AA;
     }
 
-    /* Hero: Monumental Editorial Opening Bleeding to y = 0 */
+    /* Hero: Clean Full-Viewport Opening Auto-Adjusting to Any Screen */
     .hero {
       position: relative;
-      padding-top: clamp(7.5rem, 13vw, 10.5rem);
-      padding-bottom: clamp(4rem, 7vw, 6rem);
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: clamp(6rem, 10vh, 8.5rem);
+      padding-bottom: clamp(3.5rem, 7vh, 5.5rem);
       background-color: var(--bg-page);
-      background-image:
-        linear-gradient(to right, var(--line-light) 1px, transparent 1px);
-      background-size: 25% 100%;
-      background-position: center top;
     }
 
     .hero-inner {
@@ -274,25 +274,27 @@
     }
 
     .hero-crest {
-      width: clamp(220px, 34vw, 390px);
+      width: clamp(210px, 28vw, 380px);
+      max-width: 82vw;
       height: auto;
-      margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
-      filter: drop-shadow(0 18px 40px rgba(10, 10, 11, 0.16));
+      margin-bottom: clamp(1rem, 2.4vh, 1.85rem);
+      filter: drop-shadow(0 18px 40px rgba(10, 10, 11, 0.14));
     }
 
     .hero-sub {
-      margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
-      font-size: var(--text-body);
+      margin-top: clamp(0.75rem, 2vh, 1.5rem);
+      font-size: clamp(1.18rem, 1.45vw, 1.38rem);
+      line-height: 1.55;
       color: var(--text-secondary);
-      max-width: 48ch;
+      max-width: 50ch;
     }
 
     .hero-cta {
-      margin-top: 2rem;
+      margin-top: clamp(1.75rem, 3.2vh, 2.4rem);
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.95rem 2rem;
+      padding: 1.05rem 2.25rem;
       background-color: var(--btn-bg);
       color: var(--btn-text);
       font-size: var(--text-sm);
@@ -426,10 +428,7 @@
     .crest-monolith {
       background-color: #0A0A0B;
       background-image:
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.08) 0%, transparent 62%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.07) 0%, transparent 62%);
       min-height: 360px;
       display: flex;
       flex-direction: column;
@@ -479,10 +478,6 @@
       padding-bottom: clamp(5.5rem, 11vw, 9rem);
       text-align: center;
       overflow: hidden;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 64px 64px;
     }
 
     .roster-inner {
@@ -669,6 +664,21 @@
 
       .crest-monolith {
         min-height: 260px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .site-header {
+        height: 68px;
+      }
+
+      .hero {
+        min-height: 92svh;
+      }
+
+      .hero-cta {
+        width: 100%;
+        justify-content: center;
       }
     }
 
