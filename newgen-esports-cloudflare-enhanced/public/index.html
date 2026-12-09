@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newgen Esports (NWG) | Competitive Free Fire Organization</title>
+  <meta name="description" content="Newgen Esports (NWG) is a competitive Free Fire esports organization built on structure, discipline, and tournament execution.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #F5F5F4;
+      --bg-obsidian: #0A0A0B;
+      --bg-obsidian-elev: #121215;
+      --text-primary: #0A0A0B;
+      --text-secondary: #4A4A52;
+      --text-muted: #71717A;
+      --text-on-dark: #FAFAFA;
+      --text-on-dark-muted: #A1A1AA;
+      --line-light: #E4E4E7;
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --btn-bg: #0A0A0B;
+      --btn-text: #FFFFFF;
+      --btn-hover: #27272A;
+      --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: clamp(2.1rem, 3.8vw, 3.1rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+      --container: 1280px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0A0A0B;
+      --bg-surface: #121215;
+      --bg-obsidian: #050506;
+      --bg-obsidian-elev: #141418;
+      --text-primary: #FAFAFA;
+      --text-secondary: #B4B4BC;
+      --text-muted: #84848E;
+      --line-light: rgba(255, 255, 255, 0.12);
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --btn-bg: #FAFAFA;
+      --btn-text: #0A0A0B;
+      --btn-hover: #E4E4E7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: clamp(1.25rem, 4vw, 3.5rem);
+      padding-right: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    /* Single-Line Architectural Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .site-header.scrolled {
+      background-color: var(--bg-page);
+      border-bottom-color: var(--line-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup img {
+      width: 34px;
+      height: auto;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .desktop-nav a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 160ms var(--ease-out);
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a.active {
+      color: var(--text-primary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-control {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-light);
+      color: var(--text-primary);
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .icon-control:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: #0A0A0B;
+      color: #FAFAFA;
+      padding: 6rem clamp(1.5rem, 5vw, 3rem) 2.5rem;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .drawer-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.25rem;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FAFAFA;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-links a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .drawer-foot {
+      font-size: var(--text-sm);
+      color: #A1A1AA;
+    }
+
+    /* Hero: Monumental Editorial Opening Bleeding to y = 0 */
+    .hero {
+      position: relative;
+      padding-top: clamp(7.5rem, 13vw, 10.5rem);
+      padding-bottom: clamp(4rem, 7vw, 6rem);
+      background-color: var(--bg-page);
+      background-image:
+        linear-gradient(to right, var(--line-light) 1px, transparent 1px);
+      background-size: 25% 100%;
+      background-position: center top;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero-crest {
+      width: clamp(220px, 34vw, 390px);
+      height: auto;
+      margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+      filter: drop-shadow(0 18px 40px rgba(10, 10, 11, 0.16));
+    }
+
+    .hero-sub {
+      margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 48ch;
+    }
+
+    .hero-cta {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 2rem;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .hero-cta:hover {
+      background-color: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Band 1: Full-Bleed Obsidian Manifesto Stage */
+    .band-obsidian {
+      background-color: var(--bg-obsidian);
+      color: var(--text-on-dark);
+      padding-top: clamp(4.5rem, 8vw, 7rem);
+      padding-bottom: clamp(4.5rem, 8vw, 7rem);
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: clamp(2.25rem, 5vw, 5.5rem);
+      align-items: start;
+    }
+
+    .display-h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .prose-stack p {
+      font-size: var(--text-body);
+      max-width: 60ch;
+    }
+
+    .band-obsidian .prose-stack p {
+      color: var(--text-on-dark-muted);
+    }
+
+    .standards-list {
+      margin-top: 2rem;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .standard-row {
+      display: grid;
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+      gap: 1.25rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line-dark);
+      align-items: baseline;
+    }
+
+    .standard-row h3 {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--text-on-dark);
+    }
+
+    .standard-row p {
+      font-size: var(--text-body);
+      color: var(--text-on-dark-muted);
+      max-width: 54ch;
+    }
+
+    /* Band 2: Vision & Mission Architectural Hairline Grid */
+    .band-light {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .vm-architectural {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vm-col {
+      padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .vm-col:first-child {
+      padding-left: 0;
+      border-right: 1px solid var(--line-light);
+    }
+
+    .vm-col:last-child {
+      padding-right: 0;
+    }
+
+    .vm-col p {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 48ch;
+    }
+
+    /* Band 3: Story & Free Fire Division on Cool Architectural Stone */
+    .band-stone {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      padding-top: clamp(4.5rem, 8vw, 7rem);
+      padding-bottom: clamp(4.5rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: stretch;
+    }
+
+    .crest-monolith {
+      background-color: #0A0A0B;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.08) 0%, transparent 62%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      position: relative;
+      border: 1px solid var(--line-light);
+    }
+
+    .crest-monolith img {
+      width: clamp(120px, 14vw, 175px);
+      height: auto;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.65));
+    }
+
+    .story-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.75rem;
+    }
+
+    .story-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .story-block + .story-block {
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .story-block p {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    /* Band 4: Full-Bleed Obsidian Roster Stage (Coming Soon Only) */
+    .roster-stage {
+      position: relative;
+      background-color: var(--bg-obsidian);
+      color: var(--text-on-dark);
+      padding-top: clamp(5.5rem, 11vw, 9rem);
+      padding-bottom: clamp(5.5rem, 11vw, 9rem);
+      text-align: center;
+      overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .roster-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .roster-stage h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+      line-height: 1;
+    }
+
+    .roster-coming {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9.5vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-on-dark);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border-top: 1px solid var(--line-light);
+      padding-top: clamp(4rem, 7vw, 5.5rem);
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding-bottom: clamp(3rem, 5vw, 4.5rem);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-brand img {
+      width: 44px;
+      height: auto;
+    }
+
+    .footer-brand p {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      max-width: 32ch;
+    }
+
+    .footer-col h3 {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-col a {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      transition: color 160ms var(--ease-out);
+    }
+
+    .footer-col a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.75rem;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .footer-wordmark {
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 15vw, 13rem);
+      font-weight: 800;
+      line-height: 0.82;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--bg-surface);
+      text-align: center;
+      user-select: none;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    html[data-theme="light"] .footer-wordmark {
+      color: #F0F0F2;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 90;
+      background-color: #0A0A0B;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FAFAFA;
+      padding: 0.8rem 1.25rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .editorial-split,
+      .story-grid,
+      .vm-architectural {
+        grid-template-columns: 1fr;
+      }
+
+      .vm-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--line-light);
+        padding-right: 0;
+      }
+
+      .vm-col:last-child {
+        padding-left: 0;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .standard-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .crest-monolith {
+        min-height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Newgen Esports Home">
+        <img src="./assets/nwg-logo.webp" alt="NWG Logo">
+        <span class="brand-wordmark">Newgen</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#identity" data-nav="identity">Identity</a>
+        <a href="#vision" data-nav="vision">Vision</a>
+        <a href="#story" data-nav="story">Story</a>
+        <a href="#roster" data-nav="roster">Roster</a>
+        <a href="#contact" data-nav="contact">Connect</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="icon-control" id="domainBtn" aria-label="Copy newgen.page domain" title="Copy newgen.page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
+        <button type="button" class="icon-control" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="icon-control menu-toggle" id="openDrawer" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="drawer-close" id="closeDrawer" aria-label="Close navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <nav class="drawer-links" aria-label="Mobile navigation">
+      <a href="#identity" class="drawer-link">Identity</a>
+      <a href="#vision" class="drawer-link">Vision</a>
+      <a href="#story" class="drawer-link">Story</a>
+      <a href="#roster" class="drawer-link">Roster</a>
+      <a href="#contact" class="drawer-link">Connect</a>
+    </nav>
+    <div class="drawer-foot">Newgen Esports (NWG) · newgen.page</div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <img src="./assets/nwg-logo.webp" alt="Newgen Esports NWG Emblem" class="hero-crest">
+        <h1 class="sr-only">Newgen Esports</h1>
+        <p class="hero-sub">A competitive Free Fire organization built on tactical preparation, composure, and consistent tournament execution.</p>
+        <a href="#roster" class="hero-cta">
+          <span>View Roster Status</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Band 1: Obsidian Competitive Identity -->
+    <section class="band-obsidian" id="identity">
+      <div class="container editorial-split">
+        <div>
+          <h2 class="display-h2">Built for the stage</h2>
+        </div>
+        <div>
+          <div class="prose-stack">
+            <p>Newgen Esports approaches competitive Free Fire with institutional discipline. Every custom scrim, map rotation, and late-zone engagement is reviewed and refined with purpose.</p>
+            <p>Rather than chasing short-term hype, NWG invests in squad synergy, composed in-game leadership, and repeatable execution under tournament pressure.</p>
+          </div>
+
+          <div class="standards-list">
+            <div class="standard-row">
+              <h3>Structured Scrims</h3>
+              <p>Daily high-lobby practice focused on early drops, rotation timing, and late-circle utility control.</p>
+            </div>
+            <div class="standard-row">
+              <h3>Tactical Review</h3>
+              <p>Post-match VOD analysis across every competitive session to eliminate avoidable mistakes.</p>
+            </div>
+            <div class="standard-row">
+              <h3>Long-Term Standard</h3>
+              <p>Measured growth built around accountability, roster chemistry, and tournament readiness.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Vision & Mission -->
+    <section class="band-light" id="vision">
+      <div class="container">
+        <div class="vm-architectural">
+          <article class="vm-col">
+            <h2 class="display-h2">Our Vision</h2>
+            <p>To establish Newgen Esports as a premier Free Fire organization recognized for tactical excellence, professionalism, and sustained championship contention.</p>
+          </article>
+
+          <article class="vm-col">
+            <h2 class="display-h2">Our Mission</h2>
+            <p>Develop high-performing competitive rosters through structured practice, transparent operations, and a culture centered on accountability and continuous improvement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Our Story & Competitive Direction -->
+    <section class="band-stone" id="story">
+      <div class="container story-grid">
+        <div class="crest-monolith" aria-label="Newgen Esports Emblem">
+          <img src="./assets/nwg-logo.webp" alt="Newgen Esports NWG Crest">
+        </div>
+
+        <div class="story-content">
+          <div class="story-block">
+            <h2 class="display-h2">Our Story</h2>
+            <p>Newgen Esports began with a clear conviction: emerging mobile talent deserves the same organization, structure, and competitive standards as established esports franchises.</p>
+            <p>Built from the ground up under the NWG crest, our team is laying a durable foundation across daily Free Fire practice lobbies before stepping onto official regional and national circuits.</p>
+          </div>
+
+          <div class="story-block">
+            <h2 class="display-h2">The Road Ahead</h2>
+            <p>As Newgen prepares for its inaugural competitive season, our focus remains on disciplined Free Fire scrims, roster development, and operational readiness.</p>
+            <p>Every official tournament entry, competitive milestone, and organizational update will be documented right here on newgen.page as our journey unfolds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Roster — Coming Soon -->
+    <section class="roster-stage" id="roster" aria-label="Roster">
+      <div class="container roster-inner">
+        <h2>Roster</h2>
+        <div class="roster-coming">Coming Soon</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="./assets/nwg-logo.webp" alt="Newgen Esports Logo">
+          <p>Competitive Free Fire esports organization. Official home at newgen.page.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Organization</h3>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#identity">Identity</a></li>
+            <li><a href="#vision">Vision &amp; Mission</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Competitive</h3>
+          <ul>
+            <li><a href="#story">Free Fire Division</a></li>
+            <li><a href="#roster">Roster</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul id="socialLinks">
+            <li><a href="#contact" data-social="instagram">Instagram</a></li>
+            <li><a href="#contact" data-social="discord">Discord</a></li>
+            <li><a href="#contact" data-social="youtube">YouTube</a></li>
+            <li><a href="#contact" data-social="x">X</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Newgen Esports. All rights reserved.</span>
+        <span>newgen.page</span>
+      </div>
+</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // SOCIAL MEDIA CONFIG: Paste your live URLs below whenever you are ready.
+    // Leave as "" if not live yet.
+    // =========================================================================
+    const SOCIAL_LINKS = {
+      instagram: "",
+      discord: "",
+      youtube: "",
+      x: ""
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    // Header scroll border
+    const header = document.getElementById("siteHeader");
+    function handleScroll() {
+      header.classList.toggle("scrolled", window.scrollY > 18);
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    // Theme toggle
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      showToast(next === "dark" ? "Dark mode active" : "Light mode active");
+    });
+
+    // Domain copy
+    document.getElementById("domainBtn").addEventListener("click", () => {
+      const text = "https://newgen.page";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied newgen.page")).catch(() => showToast("newgen.page"));
+      } else {
+        showToast("newgen.page");
+      }
+    });
+
+    // Mobile drawer
+    const drawer = document.getElementById("mobileDrawer");
+    document.getElementById("openDrawer").addEventListener("click", () => {
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    });
+    document.getElementById("closeDrawer").addEventListener("click", () => {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    });
+    document.querySelectorAll(".drawer-link").forEach((a) => {
+      a.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+      });
+    });
+
+    // Active nav highlight
+    const sectionIds = ["identity", "vision", "story", "roster", "contact"];
+    const navLinks = document.querySelectorAll(".desktop-nav a[data-nav]");
+    function updateActiveNav() {
+      let current = "";
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 200) current = id;
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("data-nav") === current);
+      });
+    }
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // Wire social links
+    document.querySelectorAll("a[data-social]").forEach((link) => {
+      const key = link.getAttribute("data-social");
+      const url = SOCIAL_LINKS[key];
+      if (url && url.startsWith("http")) {
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Social link will be added soon.");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
